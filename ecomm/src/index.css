@@ -1,0 +1,12 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body{
+  background-color: lab(98.26% 0 0);
+}
+:root{
+  --primary-color: lab(98.26% 0 0);
+  --secondary-color: lab(2.75381% 0 0);
+}

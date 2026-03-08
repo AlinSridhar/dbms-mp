@@ -1,0 +1,98 @@
+.container {
+    background: var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    color: var(--secondary-color);
+    font-family: 'Inter', 'Roboto', sans-serif;
+}
+.main{
+    background-color: var(--secondary-color);
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 0.8s ease-out forwards;
+}
+.header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 2px;
+    color: lab(98.26% 0 0);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 50px 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.input {
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--primary-color);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: lab(98.26% 0 0);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.button {
+    padding: 16px 20px;
+    background: lab(98.26% 0 0);
+    color: lab(2.75381% 0 0);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+}
+.register{
+    color:var(--primary-color);
+    text-align: center;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+.register p:hover{
+    letter-spacing: 3px;
+    text-decoration: underline;
+
+}
