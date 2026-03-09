@@ -2,9 +2,11 @@ import styles from "./Footer.module.css";
 
 function Footer() {
   return (
-    <div className={styles.container}>
-      Footer Component
-    </div>
+    <footer className={styles.footer}>
+      <div className={styles.container}>
+        <p>&copy; 2026 E-Commerce. All rights reserved.</p>
+      </div>
+    </footer>
   );
 }
 

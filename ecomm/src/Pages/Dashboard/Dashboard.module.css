@@ -1,0 +1,146 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.productContainer {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.imageSection {
+  flex: 1;
+  max-width: 400px;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 400px;
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #666;
+  border-radius: 8px;
+}
+
+.detailsSection {
+  flex: 1;
+  padding: 1rem;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #000;
+  margin: 0.5rem 0;
+}
+
+.description {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.specifications {
+  margin-bottom: 1.5rem;
+}
+
+.specifications h3 {
+  margin-bottom: 0.5rem;
+  color: #000;
+}
+
+.specifications ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.specifications li {
+  margin-bottom: 0.25rem;
+}
+
+.quantitySection {
+  margin-bottom: 1.5rem;
+}
+
+.quantitySection label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #000;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.quantityBtn {
+  width: 40px;
+  height: 40px;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.quantityBtn:hover {
+  background-color: #e0e0e0;
+}
+
+.quantityInput {
+  width: 60px;
+  height: 40px;
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.addToCartBtn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.addToCartBtn:hover {
+  background-color: #333;
+}
+
+@media (max-width: 768px) {
+  .productContainer {
+    flex-direction: column;
+  }
+
+  .imageSection {
+    max-width: 100%;
+  }
+
+  .imagePlaceholder {
+    height: 300px;
+  }
+}
