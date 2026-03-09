@@ -5,8 +5,8 @@ function Login() {
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    // For now, just navigate to dashboard
-    navigate('/dashboard');
+    // For now, just navigate to main page
+    navigate('/main');
   };
 
   return (

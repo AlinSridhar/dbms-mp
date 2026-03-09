@@ -127,8 +127,108 @@
   transition: background-color 0.3s;
 }
 
-.addToCartBtn:hover {
+.backBtn {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  transition: background-color 0.3s;
+}
+
+.backBtn:hover {
+  background-color: #e0e0e0;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.reviewSection {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.reviewSection h3 {
+  margin-top: 0;
+  color: #000;
+}
+
+.reviewInput {
+  margin-bottom: 2rem;
+}
+
+.reviewTextarea {
+  width: 100%;
+  height: 100px;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 0.75rem;
+}
+
+.reviewTextarea:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.submitReviewBtn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.submitReviewBtn:hover {
   background-color: #333;
+}
+
+.reviewsList {
+  margin-top: 1.5rem;
+}
+
+.noReviews {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 1rem;
+}
+
+.reviewCard {
+  background-color: #fff;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 4px solid #000;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.reviewText {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  line-height: 1.5;
+}
+
+.reviewDate {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #999;
 }
 
 @media (max-width: 768px) {
