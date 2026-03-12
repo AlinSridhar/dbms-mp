@@ -11,14 +11,12 @@ function Navbar() {
   return (
     <header className={styles.navbar}>
       <div className={styles.container}>
-        <div className={styles.left}>
-          <input type="text" placeholder="Search..." className={styles.searchBar} />
-        </div>
-        <h1 className={styles.logo}>Freshly</h1>
+        <h1 className={styles.logo} onClick={() => navigate('/main')} style={{ cursor: 'pointer' }}>Ecomms</h1>
         <div className={styles.right}>
-          <button className={styles.btn}>Add to Cart</button>
-          <button className={styles.btn}>User</button>
-          <button className={styles.logoutBtn} onClick={handleLogout}>Logout</button>
+          <button className={styles.btn} onClick={() => navigate('/myorders')}>My Orders</button>
+          <button className={styles.btn} onClick={() => navigate('/wishlist')}>Wishlist</button>
+          <button className={styles.btn} onClick={() => navigate('/sell')}>Sell</button>
+          <button className={styles.logout} onClick={handleLogout}>Logout</button>
         </div>
       </div>
     </header>

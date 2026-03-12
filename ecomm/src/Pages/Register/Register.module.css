@@ -7,9 +7,7 @@
     min-height: 100vh;
     width: 100%;
     color: var(--secondary-color);
-    font-family: 'Inter', 'Roboto', sans-serif;
 }
-
 .main {
     background-color: var(--secondary-color);
     padding: 50px 40px;
@@ -18,12 +16,10 @@
     width: 100%;
     max-width: 500px;
 }
-
 .header {
     margin-bottom: 30px;
     text-align: center;
 }
-
 .header h1 {
     font-size: 2.5rem;
     font-weight: 700;
@@ -31,7 +27,6 @@
     letter-spacing: 2px;
     color: lab(98.26% 0 0);
 }
-
 .form {
     display: flex;
     flex-direction: column;
@@ -45,38 +40,25 @@
     width: 100%;
     color: var(--primary-color);
 }
-
-.name,
-.row {
+.name,.row {
     display: flex;
     gap: 20px;
     justify-content: space-between;
 }
-
-.fname,
-.email,
-.password,
-.confirmPassword,
-.age,
-.state {
+.fname,.email,.password,
+.confirmPassword,.age,.state {
     display: flex;
     flex-direction: column;
     gap: 8px;
     flex: 1;
 }
-
-.fname label,
-.email label,
-.password label,
-.confirmPassword label,
-.age label,
-.state label {
+.fname label,.email label,.password label,
+.confirmPassword label,.age label,.state label {
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 1px;
     color: var(--primary-color);
 }
-
 .input {
     padding: 14px 16px;
     background: rgba(255, 255, 255, 0.05);
@@ -88,13 +70,11 @@
     transition: all 0.3s ease;
     width: 100%;
 }
-
 .input:focus {
     background: rgba(255, 255, 255, 0.1);
     border-color: lab(98.26% 0 0);
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
 }
-
 .button {
     padding: 16px 20px;
     background: lab(98.26% 0 0);
@@ -108,7 +88,6 @@
     margin-top: 10px;
     box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
 }
-
 .button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);

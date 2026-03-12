@@ -22,7 +22,6 @@
     margin-bottom: 30px;
     text-align: center;
 }
-
 .header h1 {
     font-size: 2.5rem;
     font-weight: 700;
@@ -30,7 +29,6 @@
     letter-spacing: 2px;
     color: lab(98.26% 0 0);
 }
-
 .form {
     display: flex;
     flex-direction: column;
@@ -43,7 +41,6 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     width: 100%;
 }
-
 .input {
     padding: 16px 20px;
     background: rgba(255, 255, 255, 0.05);
@@ -54,17 +51,14 @@
     outline: none;
     transition: all 0.3s ease;
 }
-
 .input::placeholder {
     color: rgba(255, 255, 255, 0.5);
 }
-
 .input:focus {
     background: rgba(255, 255, 255, 0.1);
     border-color: lab(98.26% 0 0);
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
 }
-
 .button {
     padding: 16px 20px;
     background: lab(98.26% 0 0);
@@ -78,7 +72,6 @@
     margin-top: 10px;
     box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
 }
-
 .button:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
@@ -94,5 +87,4 @@
 .register p:hover{
     letter-spacing: 3px;
     text-decoration: underline;
-
 }

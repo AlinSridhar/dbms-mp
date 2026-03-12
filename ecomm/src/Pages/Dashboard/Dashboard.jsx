@@ -1,140 +1,77 @@
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import axios from 'axios';
 import styles from "./Dashboard.module.css";
 import Navbar from "../../Components/Navbar/Navbar";
 import Footer from "../../Components/Footer/Footer";
-
 function Dashboard() {
   const { id } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState(location.state?.product || null);
   const [quantity, setQuantity] = useState(1);
   const [reviews, setReviews] = useState([]);
   const [reviewText, setReviewText] = useState('');
-
+  const userid = localStorage.getItem('userid');
   useEffect(() => {
-    if (id && productsData[parseInt(id)]) {
-      setProduct(productsData[parseInt(id)]);
-    }
+    if (!product) axios.get(`http://localhost:3001/products/${id}`).then(r => setProduct(r.data));
+    axios.get(`http://localhost:3001/reviews/${id}`).then(r => setReviews(r.data));
   }, [id]);
-
-  const handleGoBack = () => {
-    navigate('/main');
-  };
-
   const handleAddReview = () => {
-    if (reviewText.trim()) {
-      const newReview = {
-        id: Date.now(),
-        text: reviewText,
-        timestamp: new Date().toLocaleDateString()
-      };
-      setReviews([newReview, ...reviews]);
-      setReviewText('');
-    }
+    axios.post('http://localhost:3001/reviews', { productid: id, userid, review: reviewText })
+      .then(() => { axios.get(`http://localhost:3001/reviews/${id}`).then(r => setReviews(r.data)); setReviewText(''); });
   };
-
-  const increaseQuantity = () => {
-    setQuantity(prev => prev + 1);
+  const handleWishlist = () => {
+    axios.post('http://localhost:3001/wishlist', { userid, productid: id });
   };
-
-  const decreaseQuantity = () => {
-    if (quantity > 1) {
-      setQuantity(prev => prev - 1);
-    }
+  const handleOrder = () => {
+    axios.post('http://localhost:3001/order', {
+      userid, productid: id, quantity,
+      total_price: product.price * quantity
+    }).then(() => navigate('/myorders'));
   };
-
-  const handleQuantityChange = (e) => {
-    const value = parseInt(e.target.value);
-    if (value > 0) {
-      setQuantity(value);
-    }
-  };
-
-  if (!product) {
-    return (
-      <div className={styles.container}>
-        <Navbar />
-        <main className={styles.main}>
-          <button className={styles.backBtn} onClick={handleGoBack}>
-            ← Back to Products
-          </button>
-          <h2>Product not found</h2>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
+  if (!product) return null;
   return (
     <div className={styles.container}>
       <Navbar />
       <main className={styles.main}>
-        <div className={styles.productContainer}>
-          <div className={styles.imageSection}>
-            <div className={styles.imagePlaceholder}>
-              <span>Product Image</span>
-            </div>
+        <div className={styles.cnt}>
+          <div className={styles.imgcol}>
+            <div className={styles.imgbox}><img src={product.img} alt={product.pname} /></div>
           </div>
-          <div className={styles.detailsSection}>
-            <button className={styles.backBtn} onClick={handleGoBack}>
-              ← Back to Products
-            </button>
-            <h2>{product.name}</h2>
+          <div className={styles.info}>
+            <h2>{product.pname}</h2>
             <p className={styles.price}>{product.price}</p>
-            <p className={styles.description}>
-              {product.description}
-            </p>
-            <div className={styles.specifications}>
-              <h3>Specifications:</h3>
-              <ul>
-                {product.specifications.map((spec, index) => (
-                  <li key={index}>{spec}</li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.quantitySection}>
+            <p className={styles.desc}>{product.description}</p>
+            <div className={styles.qtywrap}>
               <label htmlFor="quantity">Quantity:</label>
-              <div className={styles.quantityControls}>
-                <button className={styles.quantityBtn} onClick={decreaseQuantity}>-</button>
-                <input
-                  type="number"
-                  id="quantity"
-                  value={quantity}
-                  onChange={handleQuantityChange}
-                  min="1"
-                  className={styles.quantityInput}
-                />
-                <button className={styles.quantityBtn} onClick={increaseQuantity}>+</button>
+              <div className={styles.qtyrow}>
+                <button className={styles.btn} onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
+                <input type="number" id="quantity" value={quantity}
+                  onChange={e => setQuantity(Number(e.target.value))} min="1" className={styles.qtyin} />
+                <button className={styles.btn} onClick={() => setQuantity(q => q + 1)}>+</button>
               </div>
             </div>
-            <div className={styles.actionButtons}>
-              <button className={styles.addToCartBtn}>Add to Cart</button>
+            <div className={styles.abtns}>
+              <button className={styles.btnn} onClick={handleWishlist}>WISHLIST</button>
             </div>
-            <div className={styles.reviewSection}>
+            <div className={styles.abtns}>
+              <button className={styles.btnn} onClick={handleOrder}>ORDER NOW</button>
+            </div>
+            <div className={styles.revbox}>
               <h3>Customer Reviews</h3>
-              <div className={styles.reviewInput}>
-                <textarea
-                  placeholder="Write your review here..."
-                  value={reviewText}
-                  onChange={(e) => setReviewText(e.target.value)}
-                  className={styles.reviewTextarea}
-                />
-                <button className={styles.submitReviewBtn} onClick={handleAddReview}>
-                  Submit Review
-                </button>
+              <div className={styles.revin}>
+                <textarea placeholder="Write your review" value={reviewText}
+                  onChange={e => setReviewText(e.target.value)} className={styles.rtxt}/>
+                <button className={styles.rbtn} onClick={handleAddReview}>Submit Review</button>
               </div>
-              <div className={styles.reviewsList}>
-                {reviews.length === 0 ? (
-                  <p className={styles.noReviews}>No reviews yet. Be the first to review!</p>
-                ) : (
-                  reviews.map(review => (
-                    <div key={review.id} className={styles.reviewCard}>
-                      <p className={styles.reviewText}>{review.text}</p>
-                      <p className={styles.reviewDate}>{review.timestamp}</p>
-                    </div>
-                  ))
-                )}
+              <div className={styles.revlist}>
+                {reviews.map((review, idx) => (
+                  <div key={idx} className={styles.rcard}>
+                    <div className={styles.rhead}><strong>{review.fname} {review.lname}</strong></div>
+                    <p className={styles.rtxt2}>{review.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -144,5 +81,4 @@ function Dashboard() {
     </div>
   );
 }
-
 export default Dashboard;
